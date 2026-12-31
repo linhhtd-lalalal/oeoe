@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cổng thông tin và tiếp nhận hồ sơ trực tuyến của Trung tâm Hỗ trợ sinh viên FSSC - Trường Đại học Ngoại thương." />
+  <title>FSSC FTU – Cổng Hỗ trợ Sinh viên</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- SQLite WebAssembly in browser (no server needed) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Loading state -->
+    <div id="loading-screen" class="loading-screen" role="status" aria-live="polite">
+      <div class="spinner"></div>
+      <p id="loading-text">Đang khởi tạo dữ liệu mẫu...</p>
+    </div>
+
+    <!-- Header (hidden on login screen) -->
+    <header id="app-header" class="app-header hidden">
+      <div class="container header-inner">
+        <div class="brand-group">
+          <img src="assets/fssc-logo.jpg" alt="Logo FSSC FTU" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-title">Trung tâm hỗ trợ sinh viên FTU</span>
+          </div>
+        </div>
+
+        <nav id="main-nav" class="main-nav" aria-label="Điều hướng chính"></nav>
+
+        <div class="header-actions">
+          <div id="user-pill" class="user-pill"></div>
+          <button id="btn-reset-demo" type="button" class="btn btn-outline-light btn-sm" title="Đưa toàn bộ dữ liệu về trạng thái ban đầu"></button>
+          <button id="btn-logout" type="button" class="btn btn-accent btn-sm"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content hidden">
+      <div class="container" id="view-root"></div>
+    </main>
+
+    <!-- Login View -->
+    <section id="login-view" class="login-view hidden"></section>
+  </div>
+
+  <!-- Reusable Modal Container -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <button id="modal-close-btn" type="button" class="modal-close" aria-label="Đóng">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Application Scripts (classic scripts so file:// works without CORS issues) -->
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/sql-bundle.js"></script>
+  <script defer src="js/db.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/student.js"></script>
+  <script defer src="js/staff.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
